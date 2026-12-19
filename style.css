@@ -1,0 +1,205 @@
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  background: #f7f7f7;
+  color: #121212;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid #dcdcdc;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.site-header h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.back-link {
+  position: absolute;
+  left: 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 6px 0;
+}
+
+/* ---------- Home page ---------- */
+.intro {
+  text-align: center;
+  padding: 28px 16px 8px;
+}
+
+.intro h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+}
+
+.intro p {
+  color: #555;
+}
+
+.tiles {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.tile {
+  background: #fff;
+  border: 1px solid #dcdcdc;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.tile-art {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+}
+
+.tile-body {
+  padding: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.tile-body h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+}
+
+.tile-body p {
+  color: #555;
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.play-btn {
+  margin-top: 10px;
+  background: #121212;
+  color: #fff;
+  border-radius: 999px;
+  padding: 10px 36px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Per-game colors */
+.maptap      { background: #a7d8f0; }
+.crossword   { background: #c3c8f5; }
+.wheretaken  { background: #b5e3b0; }
+.connections { background: #e5c8f2; }
+.hannagrams  { background: #f9df6d; }
+
+/* ---------- Game pages ---------- */
+.game-main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px 16px;
+  text-align: center;
+}
+
+.game-main .tile-art {
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.game-main h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.game-main p {
+  color: #555;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  color: #888;
+  font-size: 0.85rem;
+  padding: 20px 16px 30px;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  .intro h2 { font-size: 1.5rem; }
+
+  .tiles {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Compact horizontal tiles on small screens */
+  .tile {
+    flex-direction: row;
+  }
+
+  .tile-art {
+    width: 96px;
+    height: auto;
+    min-height: 96px;
+    font-size: 2.5rem;
+    flex-shrink: 0;
+  }
+
+  .tile-body {
+    text-align: left;
+    align-items: flex-start;
+    padding: 12px 14px;
+    gap: 2px;
+  }
+
+  .tile-body h3 { font-size: 1.15rem; }
+  .tile-body p  { font-size: 0.85rem; }
+
+  .play-btn {
+    margin-top: 8px;
+    padding: 6px 20px;
+    font-size: 0.85rem;
+  }
+
+  .game-main .tile-art {
+    width: 100%;
+    height: 120px;
+  }
+}

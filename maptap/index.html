@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MapTap · Hanna Games</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    body {
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .prompt-bar {
+      background: #a7d8f0;
+      text-align: center;
+      padding: 10px 16px;
+    }
+    .prompt-bar small { color: #333; }
+    .prompt-bar h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.4rem;
+    }
+
+    #map { flex: 1; }
+
+    /* Result card slides up from the bottom, leaving the map visible */
+    .card {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 420px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+      padding: 16px;
+      text-align: center;
+      z-index: 1000; /* above the map */
+    }
+    .card[hidden] { display: none; }
+    .card img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .card .score {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .card .distance { color: #666; font-size: 0.9rem; }
+    .card .message { margin: 10px 0 14px; }
+    .card button {
+      background: #121212;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 36px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Final screen sits in the middle */
+    #final { top: 50%; bottom: auto; transform: translate(-50%, -50%); }
+    #final h2 { font-family: Georgia, "Times New Roman", serif; }
+    #final a { display: inline-block; margin-top: 12px; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../">&larr; Games</a>
+    <h1>MapTap</h1>
+  </header>
+
+  <div class="prompt-bar">
+    <small id="round"></small>
+    <h2 id="prompt"></h2>
+  </div>
+
+  <div id="map"></div>
+
+  <div class="card" id="result" hidden>
+    <img id="result-img" alt="">
+    <div class="score" id="result-score"></div>
+    <div class="distance" id="result-distance"></div>
+    <p class="message" id="result-message"></p>
+    <button id="next-btn">Next</button>
+  </div>
+
+  <div class="card" id="final" hidden>
+    <h2>Final score</h2>
+    <div class="score" id="final-score"></div>
+    <p class="message">Thanks for playing!</p>
+    <button id="again-btn">Play again</button><br>
+    <a href="../">Back to games</a>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="places.js"></script>
+  <script src="maptap.js"></script>
+</body>
+</html>
