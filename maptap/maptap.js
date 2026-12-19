@@ -22,40 +22,98 @@ function startRound() {
   layer.clearLayers();
   $("result").hidden = true;
   $("round").textContent = `Round ${round + 1} of ${PLACES.length}`;
-  $("prompt").textContent = `Where is ${PLACES[round].name}?`;
-  map.setView([30, 0], 2);
+  $("prompt").textContent = PLACES[round].name;
+  map.flyTo([30, 0], 2, { duration: 1.5 });
 }
 
-map.on("click", (e) => {
+// ---------- Press and hold to lock in a guess ----------
+const HOLD_MS = 1000;
+const HOLD_MOVE_PX = 10; // moving more than this cancels (they're dragging the map)
+const pointers = new Set();
+let hold = null; // { timer, marker, x, y }
+
+const mapEl = map.getContainer();
+mapEl.addEventListener("pointerdown", (e) => {
+  pointers.add(e.pointerId);
+  if (guessed || pointers.size > 1 || e.button !== 0) return cancelHold(); // ignore pinches
+
+  const latlng = map.mouseEventToLatLng(e);
+  const marker = L.marker(latlng, {
+    icon: L.divIcon({ className: "", html: '<div class="hold-ring"></div>', iconSize: [70, 70] }),
+    interactive: false,
+  }).addTo(map);
+  hold = {
+    x: e.clientX,
+    y: e.clientY,
+    marker,
+    timer: setTimeout(() => {
+      cancelHold();
+      makeGuess(latlng);
+    }, HOLD_MS),
+  };
+}, true);
+
+mapEl.addEventListener("pointermove", (e) => {
+  if (hold && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > HOLD_MOVE_PX) cancelHold();
+}, true);
+
+for (const type of ["pointerup", "pointercancel"]) {
+  window.addEventListener(type, (e) => {
+    pointers.delete(e.pointerId);
+    cancelHold();
+  });
+}
+mapEl.addEventListener("pointerleave", cancelHold);
+
+mapEl.addEventListener("contextmenu", (e) => e.preventDefault()); // no long-press menu
+
+function cancelHold() {
+  if (!hold) return;
+  clearTimeout(hold.timer);
+  hold.marker.remove();
+  hold = null;
+}
+
+function makeGuess(latlng) {
   if (guessed) return;
   guessed = true;
 
   const place = PLACES[round];
   const answer = L.latLng(place.lat, place.lng);
-  const km = e.latlng.wrap().distanceTo(answer) / 1000;
-  const score = Math.round(100 * Math.exp(-km / SCORE_DISTANCE_KM));
+  const km = latlng.wrap().distanceTo(answer) / 1000;
+  const base = Math.round(100 * Math.exp(-Math.pow(km / SCORE_DISTANCE_KM, 1.5)));
+  const mult = place.multiplier || 1;
+  const score = base * mult;
   total += score;
 
   // Curved shortest-route line from the guess to the answer
-  const path = greatCircle(e.latlng, answer);
+  const path = greatCircle(latlng, answer);
   L.polyline(path, { color: "#121212", weight: 3, dashArray: "6 6" }).addTo(layer);
-  L.circleMarker(e.latlng, { radius: 7, color: "#fff", weight: 2, fillColor: "#e05252", fillOpacity: 1 }).addTo(layer);
+  L.circleMarker(latlng, { radius: 7, color: "#fff", weight: 2, fillColor: "#e05252", fillOpacity: 1 }).addTo(layer);
   L.circleMarker(path[path.length - 1], { radius: 8, color: "#fff", weight: 2, fillColor: "#2e9e4f", fillOpacity: 1 }).addTo(layer);
 
-  // Leave room at the bottom for the result card
-  map.fitBounds(L.latLngBounds(path), {
-    paddingTopLeft: [40, 40],
-    paddingBottomRight: [40, $("result").offsetHeight || 260],
+  // Keep the line in the top part of the map, above the result card
+  map.flyToBounds(L.latLngBounds(path), {
+    paddingTopLeft: [40, 30],
+    paddingBottomRight: [40, map.getSize().y * 0.55],
     maxZoom: 8,
+    duration: 2, // seconds; bigger = slower
   });
 
-  showResult(place, score, km);
-});
+  showResult(place, base, mult, score, km);
+}
 
-function showResult(place, score, km) {
-  $("result-img").hidden = !place.image;
-  $("result-img").src = place.image;
-  $("result-score").textContent = `${score} / 100`;
+function showResult(place, base, mult, score, km) {
+  const photos = $("result-photos");
+  photos.innerHTML = "";
+  for (const src of place.images || []) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = place.name;
+    photos.appendChild(img);
+  }
+  photos.hidden = !photos.children.length;
+  $("result-score").textContent = `${base} / 100`;
   $("result-distance").textContent = `${Math.round(km).toLocaleString()} km away`;
   $("result-message").textContent = place.message;
   $("next-btn").textContent = round === PLACES.length - 1 ? "See final score" : "Next";
@@ -67,7 +125,8 @@ $("next-btn").onclick = () => {
   if (round < PLACES.length) return startRound();
 
   $("result").hidden = true;
-  $("final-score").textContent = `${total} / ${PLACES.length * 100}`;
+  const max = PLACES.reduce((sum, p) => sum + 100 * (p.multiplier || 1), 0);
+  $("final-score").textContent = `${total} / ${max}`;
   $("final").hidden = false;
 };
 

@@ -26,7 +26,34 @@
       font-size: 1.4rem;
     }
 
-    #map { flex: 1; }
+    .prompt-bar .hint { font-size: 0.8rem; color: #333; }
+
+    #map {
+      flex: 1;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none; /* no iPhone long-press popup */
+    }
+
+    /* Ring that fills up while holding */
+    .hold-ring {
+      position: relative;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 3px solid #e05252;
+      background: rgba(255, 255, 255, 0.5);
+    }
+    .hold-ring::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: #e05252;
+      transform: scale(0);
+      animation: hold-fill 1s linear forwards; /* keep in sync with HOLD_MS */
+    }
+    @keyframes hold-fill { to { transform: scale(1); } }
 
     /* Result card slides up from the bottom, leaving the map visible */
     .card {
@@ -44,12 +71,22 @@
       z-index: 1000; /* above the map */
     }
     .card[hidden] { display: none; }
-    .card img {
-      width: 100%;
-      max-height: 180px;
-      object-fit: cover;
-      border-radius: 8px;
+    .card { max-height: calc(100dvh - 32px); overflow-y: auto; }
+
+    /* Photos: shown whole (never cropped), side by side if there are two */
+    .photos {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
       margin-bottom: 10px;
+    }
+    .photos[hidden] { display: none; }
+    .photos img {
+      min-width: 0;
+      max-width: 100%;
+      max-height: 32vh;
+      object-fit: contain;
+      border-radius: 8px;
     }
     .card .score {
       font-family: Georgia, "Times New Roman", serif;
@@ -72,6 +109,7 @@
     /* Final screen sits in the middle */
     #final { top: 50%; bottom: auto; transform: translate(-50%, -50%); }
     #final h2 { font-family: Georgia, "Times New Roman", serif; }
+    #final .score { margin-bottom: 14px; }
     #final a { display: inline-block; margin-top: 12px; text-decoration: underline; }
   </style>
 </head>
@@ -84,12 +122,13 @@
   <div class="prompt-bar">
     <small id="round"></small>
     <h2 id="prompt"></h2>
+    <div class="hint">Press and hold to lock in your guess</div>
   </div>
 
   <div id="map"></div>
 
   <div class="card" id="result" hidden>
-    <img id="result-img" alt="">
+    <div class="photos" id="result-photos"></div>
     <div class="score" id="result-score"></div>
     <div class="distance" id="result-distance"></div>
     <p class="message" id="result-message"></p>
@@ -99,7 +138,6 @@
   <div class="card" id="final" hidden>
     <h2>Final score</h2>
     <div class="score" id="final-score"></div>
-    <p class="message">Thanks for playing!</p>
     <button id="again-btn">Play again</button><br>
     <a href="../">Back to games</a>
   </div>

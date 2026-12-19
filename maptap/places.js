@@ -1,52 +1,59 @@
 // ============================================================
 //  EDIT THIS FILE to set up the MapTap rounds.
 //
-//  name    – shown at the top of the screen ("Where is ...?")
-//  lat/lng – the correct answer (right-click a spot in Google Maps
-//            and click the numbers to copy them)
-//  image   – optional; put photos in maptap/images/ and write
-//            "images/vermont.jpg". Leave as "" for no picture.
-//  message – your little note, shown after they guess
+//  name       – shown as the title at the top of the screen
+//  lat/lng    – the correct answer (right-click a spot in Google Maps
+//               and click the numbers to copy them)
+//  multiplier – round score is (0–100) × this
+//  images     – photos in maptap/images/, shown after they guess.
+//               One or more; use [] for none.
+//  message    – your little note, shown under the photos
 // ============================================================
 
 const PLACES = [
   {
-    name: "Vermont",
-    lat: 44.4759,
-    lng: -73.2121,
-    image: "",
-    message: "Placeholder message about Vermont!",
+    name: "Arches National Park, Utah",
+    lat: 38.6225, // Park Avenue / Courthouse Towers area
+    lng: -109.6014,
+    multiplier: 1,
+    images: ["images/utah.jpg"],
+    message: "Don your hiking shoes!",
   },
   {
-    name: "Utah",
-    lat: 37.2982,
-    lng: -113.0263,
-    image: "",
-    message: "Placeholder message about Utah!",
+    name: "The Indianapolis 500 track",
+    lat: 39.795, // Indianapolis Motor Speedway
+    lng: -86.2347,
+    multiplier: 1,
+    images: ["images/indy_1.jpg", "images/indy_2.jpg"],
+    message: "Just keep 'er movin'!",
   },
   {
-    name: "Italy",
-    lat: 41.9028,
-    lng: 12.4964,
-    image: "",
-    message: "Placeholder message about Italy!",
+    name: "Mount Ascutney, Vermont",
+    lat: 43.4362, // Mount Ascutney summit, near Windsor
+    lng: -72.4537,
+    multiplier: 2,
+    images: ["images/vermont.jpg"],
+    message: "Fun fact! The scenery is so pretty here that they banned roadside commercial billboards!",
   },
   {
-    name: "The Berlin Wall",
-    lat: 52.505,
-    lng: 13.4397,
-    image: "",
-    message: "Placeholder message about Berlin!",
+    name: "The Berlin Wall, Germany",
+    lat: 52.5163, // Brandenburg Gate
+    lng: 13.3777,
+    multiplier: 3,
+    images: ["images/berlin.jpg"],
+    message: "Falling in love pun here?",
   },
   {
-    name: "Place #5 (TBD)",
-    lat: 48.8584,
-    lng: 2.2945,
-    image: "",
-    message: "Placeholder — pick a fifth place!",
+    name: "Venice, Italy",
+    lat: 45.4371,
+    lng: 12.3326,
+    multiplier: 3,
+    images: ["images/venice.jpg"],
+    message: "Guarda che carino!",
   },
 ];
 
-// How forgiving scoring is. A guess this many km away scores ~37/100.
-// Smaller = harder, bigger = easier.
-const SCORE_DISTANCE_KM = 1000;
+// How forgiving scoring is. Smaller = harder, bigger = easier.
+// With 1200: 40 km = 99, 100 km = 98, 300 km = 88, 500 km = 76,
+// 1000 km = 47, 2000 km = 12, 3000 km = 2.
+const SCORE_DISTANCE_KM = 1200;
