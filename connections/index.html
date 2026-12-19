@@ -5,6 +5,119 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Connections · Hanna Games</title>
   <link rel="stylesheet" href="../style.css">
+  <style>
+    .cx {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .intro-text {
+      text-align: center;
+      color: #555;
+      margin-bottom: 14px;
+    }
+
+    /* Solved groups + board share the same 4-wide layout */
+    #solved, #board {
+      display: grid;
+      gap: 8px;
+    }
+    #solved { margin-bottom: 8px; }
+    #board { grid-template-columns: repeat(4, 1fr); }
+
+    .tile {
+      height: 72px;
+      border: none;
+      border-radius: 8px;
+      background: #efefe6;
+      color: #121212;
+      font-weight: 700;
+      font-size: clamp(0.75rem, 3.4vw, 1rem);
+      text-transform: uppercase;
+      padding: 4px;
+      overflow-wrap: anywhere;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tile.selected { background: #5a594e; color: #fff; }
+    .tile:disabled { cursor: default; }
+
+    .group {
+      height: 72px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      animation: pop 0.35s ease-out;
+    }
+    .group b { font-size: 1rem; }
+    .group span { font-size: 0.9rem; }
+    @keyframes pop {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .mistakes {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 6px;
+      color: #555;
+      text-align: center;
+    }
+    #dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+    }
+    .dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #5a594e;
+    }
+
+    .msg {
+      text-align: center;
+      min-height: 1.5em;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .controls button {
+      background: #fff;
+      color: #121212;
+      border: 1px solid #121212;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .controls #submit { background: #121212; color: #fff; }
+    .controls button:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -12,13 +125,23 @@
     <h1>Connections</h1>
   </header>
 
-  <main class="game-main">
-    <div class="tile-art connections">🔗</div>
-    <h2>Coming soon</h2>
-    <p>This game is still being built. Check back later!</p>
+  <main class="cx">
+    <p class="intro-text">Create four groups of four!</p>
 
-    <!-- Game goes here -->
-    <div id="game"></div>
+    <div id="solved"></div>
+    <div id="board"></div>
+
+    <div class="mistakes">Mistakes remaining: <span id="dots"></span></div>
+    <p class="msg" id="msg"></p>
+
+    <div class="controls">
+      <button id="shuffle">Shuffle</button>
+      <button id="deselect">Deselect all</button>
+      <button id="submit" disabled>Submit</button>
+    </div>
   </main>
+
+  <script src="puzzle.js"></script>
+  <script src="connections.js"></script>
 </body>
 </html>

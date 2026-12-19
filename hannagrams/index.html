@@ -5,6 +5,135 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HannaGrams · Hanna Games</title>
   <link rel="stylesheet" href="../style.css">
+  <style>
+    .hg {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .intro-text {
+      text-align: center;
+      color: #555;
+      margin-bottom: 14px;
+    }
+
+    /* Guess box */
+    #guess-form {
+      display: flex;
+      gap: 8px;
+    }
+    #guess {
+      flex: 1;
+      min-width: 0;
+      font-size: 1.1rem; /* 16px+ so iPhone doesn't zoom */
+      padding: 10px 14px;
+      border: 2px solid #121212;
+      border-radius: 999px;
+      text-transform: uppercase;
+      outline: none;
+    }
+    #guess:focus { border-color: #1e7b45; }
+    #guess-form button {
+      background: #121212;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .msg {
+      text-align: center;
+      min-height: 1.5em;
+      margin: 10px 0 6px;
+      font-weight: 600;
+      color: #c8102e;
+    }
+    .msg.good { color: #1e7b45; }
+
+    /* Word cards */
+    .card {
+      background: #fff;
+      border: 1px solid #dcdcdc;
+      border-radius: 12px;
+      padding: 12px 10px;
+      margin-bottom: 10px;
+      transition: background 0.4s, opacity 0.4s;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tiles {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    .tile {
+      flex: 0 1 38px;
+      min-width: 0;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #c8102e;
+      color: #fff;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: clamp(0.95rem, 4.5vw, 1.3rem);
+      transition: background 0.4s;
+    }
+
+    .icon-btn {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #121212;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #121212;
+      cursor: pointer;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+
+    .check {
+      display: none;
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #1e7b45;
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: 700;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hint-text {
+      margin-top: 10px;
+      text-align: center;
+      color: #555;
+      font-style: italic;
+    }
+
+    /* Solved: grey out, swap hint button for a check mark */
+    .card.solved { background: #f0f0f0; }
+    .card.solved .tile { background: #b5b5b5; }
+    .card.solved .icon-btn { visibility: hidden; }
+    .card.solved .hint { display: none; }
+    .card.solved .check { display: flex; }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -12,13 +141,19 @@
     <h1>HannaGrams</h1>
   </header>
 
-  <main class="game-main">
-    <div class="tile-art hannagrams">🔤</div>
-    <h2>Coming soon</h2>
-    <p>This game is still being built. Check back later!</p>
+  <main class="hg">
+    <p class="intro-text">Unscramble each word. Type your guess below.</p>
 
-    <!-- Game goes here -->
-    <div id="game"></div>
+    <form id="guess-form" autocomplete="off">
+      <input id="guess" type="text" placeholder="Your guess" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Your guess">
+      <button>Guess</button>
+    </form>
+    <p class="msg" id="msg"></p>
+
+    <div id="list"></div>
   </main>
+
+  <script src="words.js"></script>
+  <script src="hannagrams.js"></script>
 </body>
 </html>
