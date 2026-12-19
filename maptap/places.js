@@ -28,9 +28,9 @@ const PLACES = [
     message: "Just keep 'er movin'!",
   },
   {
-    name: "Mount Ascutney, Vermont",
-    lat: 43.4362, // Mount Ascutney summit, near Windsor
-    lng: -72.4537,
+    name: "Putney Mountain, Vermont",
+    lat: 42.99, // Putney Mountain, southeastern Vermont (approximate)
+    lng: -72.57,
     multiplier: 2,
     images: ["images/vermont.jpg"],
     message: "Fun fact! The scenery is so pretty here that they banned roadside commercial billboards!",

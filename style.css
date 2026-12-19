@@ -122,12 +122,12 @@ a {
   font-size: 0.95rem;
 }
 
-/* Per-game colors */
-.maptap      { background: #a7d8f0; }
-.crossword   { background: #c3c8f5; }
-.wheretaken  { background: #b5e3b0; }
-.connections { background: #e5c8f2; }
-.hannagrams  { background: #f9df6d; }
+/* Per-game colors: alternating Christmas red and green */
+.maptap      { background: #c8102e; }
+.crossword   { background: #1e7b45; }
+.wheretaken  { background: #c8102e; }
+.connections { background: #1e7b45; }
+.hannagrams  { background: #c8102e; }
 
 /* ---------- Game pages ---------- */
 .game-main {
