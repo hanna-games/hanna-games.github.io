@@ -63,12 +63,14 @@ a {
   max-width: 1000px;
   margin: 0 auto;
   padding: 20px 16px 40px;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* a short last row sits in the middle */
   gap: 16px;
 }
 
 .tile {
+  flex: 0 1 300px;
   background: #fff;
   border: 1px solid #dcdcdc;
   border-radius: 10px;
@@ -165,8 +167,11 @@ footer {
   .intro h2 { font-size: 1.5rem; }
 
   .tiles {
-    grid-template-columns: 1fr;
     gap: 12px;
+  }
+
+  .tile {
+    flex-basis: 100%;
   }
 
   /* Compact horizontal tiles on small screens */
