@@ -4,6 +4,8 @@ const count = document.getElementById("count");
 const form = document.getElementById("guess-form");
 const input = document.getElementById("guess");
 const msg = document.getElementById("msg");
+const skipBtn = document.getElementById("skip");
+const nextBtn = document.getElementById("next");
 
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 let i = 0;
@@ -24,17 +26,26 @@ function show() {
   if (i + 1 < PHOTOS.length) new Image().src = PHOTOS[i + 1].image; // preload the next one
 }
 
+// Swap between "guessing" (box + Skip) and "got it" (Next button)
+function guessing(on) {
+  form.hidden = !on;
+  skipBtn.hidden = !on;
+  nextBtn.hidden = on;
+}
+
 function next() {
   input.value = "";
+  msg.textContent = "";
   if (i + 1 === PHOTOS.length) {
-    form.hidden = true;
-    document.getElementById("skip").hidden = true;
+    guessing(false);
+    nextBtn.hidden = true;
     msg.textContent = "Huzzah! You got them all!";
     msg.className = "msg good";
     return;
   }
   i++;
   show();
+  guessing(true);
 }
 
 form.addEventListener("submit", (e) => {
@@ -43,8 +54,11 @@ form.addEventListener("submit", (e) => {
   if (!guess) return;
 
   if (PHOTOS[i].answers.some((a) => guess.includes(norm(a)))) {
-    msg.textContent = "";
-    next();
+    msg.textContent = "Correct!";
+    msg.className = "msg good";
+    input.blur(); // put the phone keyboard away
+    nextBtn.textContent = i + 1 === PHOTOS.length ? "Finish" : "Next";
+    guessing(false);
   } else {
     msg.textContent = "Not quite!";
     msg.className = "msg";
@@ -55,9 +69,7 @@ form.addEventListener("submit", (e) => {
   }
 });
 
-document.getElementById("skip").onclick = () => {
-  msg.textContent = "";
-  next();
-};
+skipBtn.onclick = next;
+nextBtn.onclick = next;
 
 show();
