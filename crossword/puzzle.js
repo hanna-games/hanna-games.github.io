@@ -23,10 +23,10 @@ const CLUES = {
     8: "Description of laughter or thunder",
   },
   down: {
-    1: "Lick your lips or else they'll ___",
-    2: "No-____ November!",
-    3: "Little town between Grand Rapids and Lansing",
-    4: "End of semester exam",
-    5: "Type of portation",
+    1: "No-____ November!",
+    2: "Little town between Grand Rapids and Lansing",
+    3: "End of semester exam",
+    4: "Type of portation",
+    5: "Lick your lips or else they'll ___",
   },
 };
