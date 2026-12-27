@@ -11,13 +11,14 @@
 // ============================================================
 
 const PHOTOS = [
-  { image: "images/1.jpg", answers: ["california"] },
-  { image: "images/2.jpg", answers: ["wisconsin"] },
-  { image: "images/3.jpg", answers: ["illinois"] },
-  { image: "images/4.jpg", answers: ["space"] },
-  { image: "images/5.jpg", answers: ["indiana"] },
-  { image: "images/6.jpg", answers: ["michigan"] },
-  { image: "images/7.jpg", answers: ["ontario"] },
-  { image: "images/8.jpg", answers: ["utah"] },
-  { image: "images/9.jpg", answers: ["carolina", "south carolina", "north carolina"] },
+  { image: "images/alpena.jpg", answers: ["alpena"] },
+  { image: "images/ann_arbor.jpg", answers: ["ann arbor"] },
+  { image: "images/charleston.jpg", answers: ["charleston"] },
+  { image: "images/jackson_hole.jpg", answers: ["jackson"] }, // "jackson hole" also matches
+  { image: "images/london.jpg", answers: ["london"] },
+  { image: "images/montague.jpg", answers: ["montague"] },
+  { image: "images/paris.jpg", answers: ["paris"] },
+  { image: "images/philadelphia.jpg", answers: ["philadelphia", "philly", "philedelphia"] },
+  { image: "images/wilmington.jpg", answers: ["wilmington"] },
+  { image: "images/yellowstone.jpg", answers: ["yellowstone"] },
 ];
