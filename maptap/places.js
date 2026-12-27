@@ -36,12 +36,12 @@ const PLACES = [
     message: "Fun fact! The scenery is so pretty here that they banned roadside commercial billboards!",
   },
   {
-    name: "The Berlin Wall, Germany",
-    lat: 52.5163, // Brandenburg Gate
-    lng: 13.3777,
+    name: "Abbey Road, London",
+    lat: 51.532, // the Beatles' zebra crossing outside Abbey Road Studios
+    lng: -0.1774,
     multiplier: 3,
-    images: ["images/berlin.jpg"],
-    message: "Falling in love pun here?",
+    images: ["images/abbey_road3.png", "images/abbey_road4.png"],
+    message: "I wanna hold your hand!",
   },
   {
     name: "Venice, Italy",

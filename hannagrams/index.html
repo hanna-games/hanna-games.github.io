@@ -67,15 +67,19 @@
       align-items: center;
       gap: 8px;
     }
+    /* All letters always stay on one line: tiles shrink to fit long words */
     .tiles {
       flex: 1;
       display: flex;
+      flex-wrap: nowrap;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       min-width: 0;
+      container-type: inline-size;
     }
     .tile {
-      flex: 0 1 38px;
+      flex: 1 1 0;
+      max-width: 38px;
       min-width: 0;
       aspect-ratio: 1;
       display: flex;
@@ -85,7 +89,7 @@
       color: #fff;
       border-radius: 6px;
       font-weight: 700;
-      font-size: clamp(0.95rem, 4.5vw, 1.3rem);
+      font-size: min(1.3rem, calc(60cqw / var(--n, 8))); /* --n = number of letters */
       transition: background 0.4s;
     }
 
@@ -133,6 +137,12 @@
     .card.solved .icon-btn { visibility: hidden; }
     .card.solved .hint { display: none; }
     .card.solved .check { display: flex; }
+
+    @media (max-width: 420px) {
+      .card { padding: 10px 8px; }
+      .row { gap: 6px; }
+      .icon-btn, .check { width: 34px; height: 34px; }
+    }
   </style>
 </head>
 <body>

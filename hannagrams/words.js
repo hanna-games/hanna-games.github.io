@@ -9,9 +9,15 @@
 // ============================================================
 
 const WORDS = [
-  { word: "SNOWMAN", hint: "He has a carrot nose and melts in the spring." },
-  { word: "REINDEER", hint: "Santa's team pulls the sleigh with these." },
-  { word: "MITTENS", hint: "Cozy gloves without separate fingers." },
-  { word: "CHIMNEY", hint: "Santa's favorite way into the house." },
-  { word: "STOCKING", hint: "Hung by the fireplace, filled with little gifts." },
+  { word: "CHRISTMAS", hint: "A merry day :)" },
+  { word: "PEPPERMINT", hint: "The best kind of bark..." },
+  { word: "MICHIGAN", hint: "Home of the water and Canada's daughter." },
+  { word: "CHALET", hint: "Home away from home" },
+  { word: "SNOWMAN", hint: "He's frosty!" },
+  { word: "SKIING", hint: "You may cross the country doing it" },
+  { word: "MITTENS", hint: "Knitted hand warmers" },
+  { word: "STOCKING", hint: "Hung before christmas" },
+
 ];
+
+// - skiing

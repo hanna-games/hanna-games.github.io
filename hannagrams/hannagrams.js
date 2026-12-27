@@ -54,6 +54,7 @@ const cards = WORDS.map(({ word, hint }) => {
   listEl.appendChild(card);
 
   const row = card.querySelector(".tiles");
+  row.style.setProperty("--n", answer.length); // lets the CSS size letters to fit
   for (const letter of scramble([...answer], [...answer])) {
     const tile = document.createElement("span");
     tile.className = "tile";
